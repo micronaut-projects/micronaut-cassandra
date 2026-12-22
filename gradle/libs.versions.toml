@@ -3,6 +3,7 @@ micronaut = "5.2.23"
 micronaut-test = "5.0.0"
 micronaut-platform = "5.2.6"
 micronaut-reactor = "4.3.0"
+micronaut-serde = "3.2.6"
 micronaut-micrometer = "6.1.2"
 micronaut-gradle-plugin = "5.0.2"
 managed-datastax-cassandra-driver = "4.17.0"
@@ -15,6 +16,7 @@ bcpkix = "1.87"
 micronaut-core = { module = 'io.micronaut:micronaut-core-bom', version.ref = 'micronaut' }
 micronaut-micrometer = { module = "io.micronaut.micrometer:micronaut-micrometer-bom", version.ref = "micronaut-micrometer" }
 micronaut-reactor = { module = "io.micronaut.reactor:micronaut-reactor-bom", version.ref = "micronaut-reactor" }
+micronaut-serde = { module = "io.micronaut.serde:micronaut-serde-bom", version.ref = "micronaut-serde" }
 managed-datastax-cassandra-driver-core = { module = "com.datastax.oss:java-driver-core", version.ref = "managed-datastax-cassandra-driver" }
 managed-datastax-cassandra-driver-mapper-processor = { module = "com.datastax.oss:java-driver-mapper-processor", version.ref = "managed-datastax-cassandra-driver" }
 managed-datastax-cassandra-driver-metrics-micrometer = { module = "com.datastax.oss:java-driver-metrics-micrometer", version.ref = "managed-datastax-cassandra-driver" }
