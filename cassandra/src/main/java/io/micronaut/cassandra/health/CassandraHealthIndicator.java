@@ -17,6 +17,8 @@ package io.micronaut.cassandra.health;
 
 import com.datastax.oss.driver.api.core.CqlIdentifier;
 import com.datastax.oss.driver.api.core.CqlSession;
+import com.datastax.oss.driver.api.core.Version;
+import com.datastax.oss.driver.api.core.metadata.EndPoint;
 import com.datastax.oss.driver.api.core.metadata.Node;
 import com.datastax.oss.driver.api.core.metadata.NodeState;
 import io.micronaut.context.annotation.Requires;
@@ -24,6 +26,7 @@ import io.micronaut.core.annotation.Introspected;
 import io.micronaut.health.HealthStatus;
 import io.micronaut.management.endpoint.health.HealthEndpoint;
 import io.micronaut.management.health.indicator.AbstractHealthIndicator;
+import io.micronaut.serde.annotation.SerdeImport;
 import jakarta.inject.Singleton;
 
 import java.net.InetSocketAddress;
@@ -118,5 +121,11 @@ public class CassandraHealthIndicator extends AbstractHealthIndicator<Map<String
     @Override
     protected String getName() {
         return "cassandra";
+    }
+
+    // Keep the driver's serialization metadata separate from the indicator's own @Introspected metadata.
+    @SerdeImport(value = EndPoint.class, deserializable = false)
+    @SerdeImport(value = Version.class, deserializable = false)
+    private interface NodeDetailsSerde {
     }
 }
