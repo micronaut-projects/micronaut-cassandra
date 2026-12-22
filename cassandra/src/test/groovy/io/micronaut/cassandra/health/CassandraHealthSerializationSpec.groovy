@@ -35,6 +35,7 @@ class CassandraHealthSerializationSpec extends Specification {
         def id = UUID.randomUUID()
         def node = Stub(Node) {
             getEndPoint() >> new DefaultEndPoint(new InetSocketAddress('127.0.0.1', 9042))
+            getBroadcastAddress() >> Optional.of(new InetSocketAddress('192.0.2.1', 9042))
             getState() >> NodeState.UP
             getCassandraVersion() >> (release ? Version.parse(release) : null)
         }
@@ -53,6 +54,7 @@ class CassandraHealthSerializationSpec extends Specification {
 
         then:
         details.endpoint == [:]
+        details.broadcast_address == '192.0.2.1'
         details.state == 'UP'
         details.containsKey('cassandra_version')
         details.cassandra_version == expected

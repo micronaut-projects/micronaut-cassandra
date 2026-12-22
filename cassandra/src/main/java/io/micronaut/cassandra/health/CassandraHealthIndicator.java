@@ -126,6 +126,6 @@ public class CassandraHealthIndicator extends AbstractHealthIndicator<Map<String
     // Keep the driver's serialization metadata separate from the indicator's own @Introspected metadata.
     @SerdeImport(value = EndPoint.class, deserializable = false)
     @SerdeImport(value = Version.class, deserializable = false)
-    static final class NodeDetailsSerde {
+    private interface NodeDetailsSerde {
     }
 }

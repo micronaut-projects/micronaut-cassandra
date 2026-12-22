@@ -1,6 +1,9 @@
 When the `cassandra` module is activated a api:io.micronaut.configuration.cassandra.health.CassandraHealthIndicator[] is
 activated resulting in the `/health` endpoint and https://docs.micronaut.io/latest/api/io/micronaut/health/CurrentHealthStatus.html[CurrentHealthStatus] interface resolving the health of the Cassandra cluster. The details show session status for each configured https://docs.datastax.com/en/drivers/java/4.4/com/datastax/oss/driver/api/core/CqlSession.html[CqlSession] bean.
 
+NOTE: By default, Micronaut Serialization omits `buildLabel` and `preReleaseLabels` when their values are `null`, as in version `4.1.3` below.
+It serializes `broadcast_address` as an IP address string.
+
 [source,json]
 ----
 {
