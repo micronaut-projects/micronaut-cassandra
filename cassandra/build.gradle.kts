@@ -3,9 +3,11 @@ plugins {
 }
 
 dependencies {
+    annotationProcessor(mnSerde.micronaut.serde.processor)
     api(libs.managed.datastax.cassandra.driver.core)
     api(libs.managed.datastax.cassandra.driver.mapper.processor)
     compileOnly(mn.micronaut.management)
+    compileOnly(mnSerde.micronaut.serde.api)
     compileOnly(mnMicrometer.micronaut.micrometer.core)
 
     constraints{
@@ -17,6 +19,7 @@ dependencies {
     testImplementation(libs.managed.datastax.cassandra.driver.metrics.micrometer)
     testImplementation(mnTest.micronaut.test.spock)
     testImplementation(mn.reactor)
+    testImplementation(mnSerde.micronaut.serde.jackson)
     testImplementation(platform(mnTest.boms.testcontainers))
     testImplementation(libs.testcontainers.cassandra)
     testImplementation(mn.micronaut.management)

@@ -28,4 +28,5 @@ micronautBuild {
     importMicronautCatalog()
     importMicronautCatalog("micronaut-micrometer")
     importMicronautCatalog("micronaut-reactor")
+    importMicronautCatalog("micronaut-serde")
 }
